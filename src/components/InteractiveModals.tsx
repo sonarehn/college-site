@@ -4,19 +4,30 @@ import {
   Download,
   FileText,
   GraduationCap,
-  Lock,
+  LayoutDashboard,
+  LogIn,
   Printer,
   ShieldCheck,
   UserCheck,
   X,
 } from 'lucide-react';
+import { useFirebase } from '../context/FirebaseContext';
 import {
   ADMISSION_PROGRAMS,
   HOME_PROGRAMS,
   INSTITUTION_INFO,
   QUALITY_REPORTS,
 } from '../data/collegeData';
-import type { DepartmentItem, NoticeItem } from '../types/college';
+import {
+  lookupStudentRecordByPrn,
+  submitAdmissionApplication,
+} from '../services/collegeFirestore';
+import type {
+  AdmissionApplication,
+  DepartmentItem,
+  NoticeItem,
+  StudentRecord,
+} from '../types/college';
 
 interface ModalShellProps {
   title: string;
@@ -74,17 +85,20 @@ function ModalShell({ title, subtitle, onClose, children }: ModalShellProps) {
 
 interface ApplyModalProps {
   initialProgram?: string;
+  onOpenDashboard: () => void;
   onClose: () => void;
 }
 
-export function ApplyModal({ initialProgram, onClose }: ApplyModalProps) {
+export function ApplyModal({ initialProgram, onOpenDashboard, onClose }: ApplyModalProps) {
+  const { user, profile, authBusy, signIn } = useFirebase();
+
   const programOptions = [
     ...ADMISSION_PROGRAMS.map((p) => p.title),
     ...HOME_PROGRAMS.filter((p) => p.level !== 'ug').map((p) => p.title),
   ];
 
-  const [fullName, setFullName] = useState('');
-  const [email, setEmail] = useState('');
+  const [fullName, setFullName] = useState(profile?.displayName ?? user?.displayName ?? '');
+  const [email, setEmail] = useState(user?.email ?? '');
   const [phone, setPhone] = useState('');
   const [hscPercentage, setHscPercentage] = useState('');
   const [program, setProgram] = useState(
@@ -92,12 +106,20 @@ export function ApplyModal({ initialProgram, onClose }: ApplyModalProps) {
       ? initialProgram
       : programOptions[0]
   );
-  const [category, setCategory] = useState('Open / General');
+  const [category, setCategory] = useState<AdmissionApplication['category']>('Open / General');
   const [declared, setDeclared] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [submittedApp, setSubmittedApp] = useState<AdmissionApplication | null>(null);
 
-  const handleSubmit = (e: FormEvent) => {
+  useEffect(() => {
+    if (user) {
+      setFullName((prev) => prev || profile?.displayName || user.displayName || '');
+      setEmail((prev) => prev || user.email || '');
+    }
+  }, [user, profile]);
+
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!fullName.trim() || !email.trim() || !phone.trim() || !hscPercentage.trim()) {
       setError('Please complete all required applicant fields.');
@@ -116,9 +138,34 @@ export function ApplyModal({ initialProgram, onClose }: ApplyModalProps) {
       setError('Please confirm the student declaration before submitting.');
       return;
     }
+
+    let activeUid = user?.uid;
+    if (!activeUid) {
+      const signedInUser = await signIn();
+      if (!signedInUser) {
+        setError('Google sign-in is required to securely save and track your application.');
+        return;
+      }
+      activeUid = signedInUser.uid;
+    }
+
     setError(null);
-    const randomDigits = Math.floor(1000 + Math.random() * 9000);
-    setSubmittedRef(`KZSS/2026/APP-${randomDigits}`);
+    setSubmitting(true);
+    try {
+      const saved = await submitAdmissionApplication(activeUid, {
+        applicantName: fullName,
+        email,
+        phone,
+        hscPercentage: pct,
+        program,
+        category,
+      });
+      setSubmittedApp(saved);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to register application.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -127,39 +174,55 @@ export function ApplyModal({ initialProgram, onClose }: ApplyModalProps) {
       subtitle="R.T.M. Nagpur University Merit Round I"
       onClose={onClose}
     >
-      {submittedRef ? (
+      {submittedApp ? (
         <div className="flex flex-col gap-5">
           <div className="p-5 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-start gap-3">
             <CheckCircle2 className="w-6 h-6 text-light-primary shrink-0 mt-0.5" />
             <div className="flex flex-col gap-1">
               <p className="font-label text-xs uppercase tracking-wider text-light-primary">
-                Provisional Application Registered
+                Application Saved to Admissions Queue
               </p>
               <h3 className="font-headline text-lg font-semibold text-light-on-surface">
-                Reference No: <span className="font-mono tabular-nums">{submittedRef}</span>
+                Reference No:{' '}
+                <span className="font-mono tabular-nums">{submittedApp.refNumber}</span>
               </h3>
               <p className="font-body text-sm text-light-on-surface-variant">
-                Thank you, {fullName}. Your application for <strong>{program}</strong> has been recorded for Merit Round I screening.
+                Thank you, {submittedApp.applicantName}. Your application for{' '}
+                <strong>{submittedApp.program}</strong> is registered and can be tracked live in your Student Dashboard.
               </p>
             </div>
           </div>
 
           <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-md border border-light-outline-variant text-sm">
             <div>
-              <dt className="font-label text-xs uppercase text-light-on-surface-variant">Applicant Name</dt>
-              <dd className="font-body font-medium text-light-on-surface">{fullName}</dd>
+              <dt className="font-label text-xs uppercase text-light-on-surface-variant">
+                Applicant Name
+              </dt>
+              <dd className="font-body font-medium text-light-on-surface">
+                {submittedApp.applicantName}
+              </dd>
             </div>
             <div>
-              <dt className="font-label text-xs uppercase text-light-on-surface-variant">Qualifying Aggregate</dt>
-              <dd className="font-body font-medium text-light-on-surface tabular-nums">{hscPercentage}% · {category}</dd>
+              <dt className="font-label text-xs uppercase text-light-on-surface-variant">
+                Qualifying Aggregate
+              </dt>
+              <dd className="font-body font-medium text-light-on-surface tabular-nums">
+                {submittedApp.hscPercentage}% · {submittedApp.category}
+              </dd>
             </div>
             <div>
-              <dt className="font-label text-xs uppercase text-light-on-surface-variant">Verification Window</dt>
-              <dd className="font-body font-medium text-light-on-surface">19–24 Jun 2026 · Hall 104</dd>
+              <dt className="font-label text-xs uppercase text-light-on-surface-variant">
+                Verification Window
+              </dt>
+              <dd className="font-body font-medium text-light-on-surface">
+                19–24 Jun 2026 · Hall 104
+              </dd>
             </div>
             <div>
-              <dt className="font-label text-xs uppercase text-light-on-surface-variant">Contact Registered</dt>
-              <dd className="font-body font-medium text-light-on-surface">{phone}</dd>
+              <dt className="font-label text-xs uppercase text-light-on-surface-variant">
+                Current Status
+              </dt>
+              <dd className="font-body font-medium text-light-primary">{submittedApp.status}</dd>
             </div>
           </dl>
 
@@ -174,6 +237,17 @@ export function ApplyModal({ initialProgram, onClose }: ApplyModalProps) {
             </button>
             <button
               type="button"
+              onClick={() => {
+                onClose();
+                onOpenDashboard();
+              }}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded border border-light-primary text-light-primary hover:bg-light-surface-container-low text-sm font-label font-semibold cursor-pointer"
+            >
+              <LayoutDashboard className="w-4 h-4" />
+              Track in Dashboard
+            </button>
+            <button
+              type="button"
               onClick={onClose}
               className="inline-flex items-center gap-2 px-5 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container text-sm font-label font-semibold cursor-pointer"
             >
@@ -183,6 +257,23 @@ export function ApplyModal({ initialProgram, onClose }: ApplyModalProps) {
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          {!user && (
+            <div className="p-3.5 rounded border border-light-outline-variant bg-light-surface-container-low flex flex-wrap items-center justify-between gap-3">
+              <p className="font-body text-xs text-light-on-surface-variant">
+                Sign in with Google so your application is saved to your Dashboard for merit tracking.
+              </p>
+              <button
+                type="button"
+                disabled={authBusy}
+                onClick={() => void signIn()}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-primary text-light-on-primary text-xs font-label font-semibold cursor-pointer"
+              >
+                <LogIn className="w-3.5 h-3.5" />
+                Sign In with Google
+              </button>
+            </div>
+          )}
+
           {error && (
             <div className="p-3 rounded border border-light-error bg-light-error-container text-light-on-error-container text-sm font-body">
               {error}
@@ -272,7 +363,9 @@ export function ApplyModal({ initialProgram, onClose }: ApplyModalProps) {
               </span>
               <select
                 value={category}
-                onChange={(e) => setCategory(e.target.value)}
+                onChange={(e) =>
+                  setCategory(e.target.value as AdmissionApplication['category'])
+                }
                 className="px-3.5 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-sm focus:outline-none focus:border-light-primary"
               >
                 <option value="Open / General">Open / General</option>
@@ -305,9 +398,10 @@ export function ApplyModal({ initialProgram, onClose }: ApplyModalProps) {
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container text-sm font-label font-semibold cursor-pointer"
+              disabled={submitting || authBusy}
+              className="px-5 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container text-sm font-label font-semibold disabled:opacity-60 cursor-pointer"
             >
-              Submit Pre-Registration
+              {submitting ? 'Submitting...' : 'Submit Pre-Registration'}
             </button>
           </div>
         </form>
@@ -470,30 +564,46 @@ export function DocumentModal({ notice, isProspectus, onClose }: DocumentModalPr
 
 interface PortalModalProps {
   initialTab: 'student' | 'faculty';
+  onOpenDashboard: () => void;
   onClose: () => void;
 }
 
-export function PortalModal({ initialTab, onClose }: PortalModalProps) {
+export function PortalModal({ initialTab, onOpenDashboard, onClose }: PortalModalProps) {
+  const { user, isAdmin, authBusy, signIn } = useFirebase();
+
   const [tab, setTab] = useState<'student' | 'faculty'>(initialTab);
   const [prn, setPrn] = useState('RTMNU-2026-1042');
-  const [studentLoaded, setStudentLoaded] = useState(false);
-  const [facultyEmail, setFacultyEmail] = useState('');
-  const [facultyCode, setFacultyCode] = useState('');
-  const [facultyStatus, setFacultyStatus] = useState<string | null>(null);
+  const [liveRecord, setLiveRecord] = useState<StudentRecord | null>(null);
+  const [sampleLoaded, setSampleLoaded] = useState(false);
+  const [lookupBusy, setLookupBusy] = useState(false);
 
-  const handleStudentLookup = (e: FormEvent) => {
+  const handleStudentLookup = async (e: FormEvent) => {
     e.preventDefault();
     if (!prn.trim()) return;
-    setStudentLoaded(true);
+    setLookupBusy(true);
+    setLiveRecord(null);
+    setSampleLoaded(false);
+    try {
+      if (user) {
+        const found = await lookupStudentRecordByPrn(prn, user.uid);
+        if (found) {
+          setLiveRecord(found);
+          return;
+        }
+      }
+      setSampleLoaded(true);
+    } finally {
+      setLookupBusy(false);
+    }
   };
 
-  const handleFacultyLogin = (e: FormEvent) => {
-    e.preventDefault();
-    if (!facultyEmail.trim() || !facultyCode.trim()) {
-      setFacultyStatus('Please enter your institutional email and faculty access code.');
-      return;
+  const handleSignInAndOpenDashboard = async () => {
+    if (!user) {
+      const res = await signIn();
+      if (!res) return;
     }
-    setFacultyStatus('Faculty SSO verification is routed through the campus IQAC intranet.');
+    onClose();
+    onOpenDashboard();
   };
 
   return (
@@ -531,7 +641,7 @@ export function PortalModal({ initialTab, onClose }: PortalModalProps) {
                 : 'text-light-on-surface-variant hover:text-light-on-surface'
             }`}
           >
-            Faculty Login
+            Faculty &amp; Admin
           </button>
         </div>
 
@@ -548,19 +658,56 @@ export function PortalModal({ initialTab, onClose }: PortalModalProps) {
               />
               <button
                 type="submit"
+                disabled={lookupBusy}
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container text-sm font-label font-semibold shrink-0 cursor-pointer"
               >
                 <UserCheck className="w-4 h-4" />
-                Check Status
+                {lookupBusy ? 'Checking...' : 'Check Status'}
               </button>
             </form>
 
-            {studentLoaded ? (
+            {liveRecord ? (
               <div className="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-light-outline-variant/60">
                   <div>
                     <p className="font-label text-xs uppercase text-light-primary">
-                      Sample Record · {prn.toUpperCase()}
+                      Verified Record · {liveRecord.prn}
+                    </p>
+                    <h3 className="font-headline text-base font-semibold text-light-on-surface">
+                      {liveRecord.studentName} · {liveRecord.program} ({liveRecord.semester})
+                    </h3>
+                  </div>
+                  <span className="font-label text-xs font-semibold text-light-tertiary">
+                    Tuition Fee: {liveRecord.feeStatus} ({liveRecord.receiptNumber || '—'})
+                  </span>
+                </div>
+                <div className="grid grid-cols-3 gap-3 text-sm tabular-nums">
+                  <div className="p-3 rounded bg-light-surface-container-lowest border border-light-outline-variant">
+                    <p className="font-label text-xs text-light-on-surface-variant">Attendance</p>
+                    <p className="font-headline text-lg font-semibold text-light-primary">
+                      {liveRecord.attendancePercent}%
+                    </p>
+                  </div>
+                  <div className="p-3 rounded bg-light-surface-container-lowest border border-light-outline-variant">
+                    <p className="font-label text-xs text-light-on-surface-variant">NEP Credits</p>
+                    <p className="font-headline text-lg font-semibold text-light-on-surface">
+                      {liveRecord.nepCreditsEarned} / {liveRecord.nepCreditsTotal}
+                    </p>
+                  </div>
+                  <div className="p-3 rounded bg-light-surface-container-lowest border border-light-outline-variant">
+                    <p className="font-label text-xs text-light-on-surface-variant">Library Card</p>
+                    <p className="font-headline text-lg font-semibold text-light-tertiary">
+                      {liveRecord.libraryStatus}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ) : sampleLoaded ? (
+              <div className="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-light-outline-variant/60">
+                  <div>
+                    <p className="font-label text-xs uppercase text-light-primary">
+                      Sample Preview · {prn.toUpperCase()}
                     </p>
                     <h3 className="font-headline text-base font-semibold text-light-on-surface">
                       B.Sc. Computer Science · Semester I
@@ -587,51 +734,54 @@ export function PortalModal({ initialTab, onClose }: PortalModalProps) {
               </div>
             ) : (
               <p className="font-body text-sm text-light-on-surface-variant">
-                Enter your R.T.M. Nagpur University PRN above (or test with the pre-filled sample PRN) to view fee receipts, attendance, and library status.
+                Enter your R.T.M. Nagpur University PRN above or open your unified Student Dashboard to track applications, inquiries, and academic records.
               </p>
             )}
-          </div>
-        ) : (
-          <form onSubmit={handleFacultyLogin} className="flex flex-col gap-4">
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-xs font-semibold uppercase tracking-wider text-light-on-surface-variant">
-                Institutional Email
+
+            <div className="pt-3 border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
+              <span className="font-body text-xs text-light-on-surface-variant">
+                {user ? `Signed in as ${user.email}` : 'Sign in for personalized live records'}
               </span>
-              <input
-                type="email"
-                value={facultyEmail}
-                onChange={(e) => setFacultyEmail(e.target.value)}
-                placeholder="faculty@kzsscollege.edu.in"
-                className="px-3.5 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-sm focus:outline-none focus:border-light-primary"
-              />
-            </label>
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-xs font-semibold uppercase tracking-wider text-light-on-surface-variant">
-                Faculty Passkey
-              </span>
-              <input
-                type="password"
-                value={facultyCode}
-                onChange={(e) => setFacultyCode(e.target.value)}
-                placeholder="••••••••"
-                className="px-3.5 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-sm focus:outline-none focus:border-light-primary"
-              />
-            </label>
-            {facultyStatus && (
-              <p className="p-3 rounded bg-light-surface-container-low border border-light-outline-variant text-xs font-body text-light-on-surface-variant flex items-center gap-2">
-                <Lock className="w-4 h-4 text-light-primary shrink-0" />
-                {facultyStatus}
-              </p>
-            )}
-            <div className="flex justify-end">
               <button
-                type="submit"
-                className="inline-flex items-center gap-2 px-5 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container text-sm font-label font-semibold cursor-pointer"
+                type="button"
+                disabled={authBusy}
+                onClick={() => void handleSignInAndOpenDashboard()}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container text-sm font-label font-semibold cursor-pointer"
               >
-                Sign In to IQAC Desk
+                <LayoutDashboard className="w-4 h-4" />
+                {user ? 'Open Student Dashboard' : 'Sign In & Open Dashboard'}
               </button>
             </div>
-          </form>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-4">
+            <p className="font-body text-sm text-light-on-surface-variant leading-relaxed">
+              Authorized administrators and IQAC faculty can sign in with Google to manage 2026 admissions screening, publish live Noticeboard circulars, schedule events, and resolve student helpdesk inquiries.
+            </p>
+            <div className="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-4">
+              <div>
+                <p className="font-label text-xs uppercase text-light-primary">
+                  Institutional Authentication
+                </p>
+                <p className="font-headline text-base font-semibold text-light-on-surface">
+                  {user
+                    ? isAdmin
+                      ? `Verified Admin (${user.email})`
+                      : `Signed In (${user.email})`
+                    : 'Google SSO Required'}
+                </p>
+              </div>
+              <button
+                type="button"
+                disabled={authBusy}
+                onClick={() => void handleSignInAndOpenDashboard()}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container text-sm font-label font-semibold cursor-pointer"
+              >
+                <LayoutDashboard className="w-4 h-4" />
+                {user ? 'Open Console' : 'Sign In with Google'}
+              </button>
+            </div>
+          </div>
         )}
       </div>
     </ModalShell>
@@ -676,10 +826,16 @@ export function PrincipalModal({ onClose }: { onClose: () => void }) {
 interface DepartmentModalProps {
   department: DepartmentItem;
   onApply: () => void;
+  onAskQuestion: () => void;
   onClose: () => void;
 }
 
-export function DepartmentModal({ department, onApply, onClose }: DepartmentModalProps) {
+export function DepartmentModal({
+  department,
+  onApply,
+  onAskQuestion,
+  onClose,
+}: DepartmentModalProps) {
   return (
     <ModalShell
       title={department.title}
@@ -715,13 +871,16 @@ export function DepartmentModal({ department, onApply, onClose }: DepartmentModa
           </ul>
         </div>
 
-        <div className="flex items-center justify-end gap-3 pt-3 border-t border-light-outline-variant">
+        <div className="flex flex-wrap items-center justify-end gap-3 pt-3 border-t border-light-outline-variant">
           <button
             type="button"
-            onClick={onClose}
-            className="px-4 py-2 rounded border border-light-outline-variant text-sm font-label font-semibold text-light-on-surface cursor-pointer"
+            onClick={() => {
+              onClose();
+              onAskQuestion();
+            }}
+            className="px-4 py-2 rounded border border-light-outline-variant text-sm font-label font-semibold text-light-primary hover:border-light-primary cursor-pointer"
           >
-            Close
+            Ask Department Desk
           </button>
           <button
             type="button"

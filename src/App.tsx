@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import {
   ApplyModal,
@@ -9,22 +10,47 @@ import {
   QualityReportModal,
 } from './components/InteractiveModals';
 import { Navbar } from './components/Navbar';
+import { FirebaseProvider, useFirebase } from './context/FirebaseContext';
+import { CAMPUS_EVENTS, NOTICES } from './data/collegeData';
 import { AboutPage } from './pages/AboutPage';
 import { AdmissionsPage } from './pages/AdmissionsPage';
 import { CampusPage } from './pages/CampusPage';
+import { DashboardPage } from './pages/DashboardPage';
 import { HomePage } from './pages/HomePage';
 import { NoticesPage } from './pages/NoticesPage';
-import type { DepartmentItem, NoticeItem, PageRoute } from './types/college';
+import {
+  fetchPublicEventsOnce,
+  fetchPublicNoticesOnce,
+  subscribePublicEvents,
+  subscribePublicNotices,
+} from './services/collegeFirestore';
+import type {
+  CampusEventItem,
+  DepartmentItem,
+  NoticeItem,
+  PageRoute,
+} from './types/college';
 
-const VALID_PAGES: PageRoute[] = ['home', 'about', 'admissions', 'notices', 'campus'];
+const VALID_PAGES: PageRoute[] = [
+  'home',
+  'about',
+  'admissions',
+  'notices',
+  'campus',
+  'dashboard',
+];
 
 function getPageFromHash(): PageRoute {
   const hash = window.location.hash.replace('#', '').split('/')[0] as PageRoute;
   return VALID_PAGES.includes(hash) ? hash : 'home';
 }
 
-export default function App() {
+function AppContent() {
+  const { authReady, user } = useFirebase();
   const [currentPage, setCurrentPage] = useState<PageRoute>(() => getPageFromHash());
+
+  const [liveNotices, setLiveNotices] = useState<NoticeItem[]>([]);
+  const [liveEvents, setLiveEvents] = useState<CampusEventItem[]>([]);
 
   const [applyProgram, setApplyProgram] = useState<string | null | undefined>(undefined);
   const [activeNotice, setActiveNotice] = useState<NoticeItem | null>(null);
@@ -41,6 +67,46 @@ export default function App() {
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
+
+  useEffect(() => {
+    if (!authReady) return;
+    if (user) {
+      const unsubNotices = subscribePublicNotices(setLiveNotices);
+      const unsubEvents = subscribePublicEvents(setLiveEvents);
+      return () => {
+        unsubNotices();
+        unsubEvents();
+      };
+    }
+
+    let cancelled = false;
+    void fetchPublicNoticesOnce()
+      .then((items) => {
+        if (!cancelled) setLiveNotices(items);
+      })
+      .catch(() => {
+        // Keep institutional fallback notices gracefully
+      });
+    void fetchPublicEventsOnce()
+      .then((items) => {
+        if (!cancelled) setLiveEvents(items);
+      })
+      .catch(() => {
+        // Keep institutional fallback events gracefully
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [authReady, user]);
+
+  const mergedNotices = useMemo(() => {
+    const liveRefs = new Set(liveNotices.map((n) => n.refCode));
+    return [...liveNotices, ...NOTICES.filter((n) => !liveRefs.has(n.refCode))];
+  }, [liveNotices]);
+
+  const mergedEvents = useMemo(() => {
+    return [...liveEvents, ...CAMPUS_EVENTS];
+  }, [liveEvents]);
 
   const handleNavigate = useCallback((page: PageRoute, sectionId?: string) => {
     setCurrentPage(page);
@@ -74,6 +140,8 @@ export default function App() {
       <main id="top" className="flex-1">
         {currentPage === 'home' && (
           <HomePage
+            notices={mergedNotices}
+            events={mergedEvents}
             onNavigate={handleNavigate}
             onOpenApply={handleOpenApply}
             onOpenProspectus={() => setProspectusOpen(true)}
@@ -92,6 +160,7 @@ export default function App() {
 
         {currentPage === 'admissions' && (
           <AdmissionsPage
+            notices={mergedNotices}
             onNavigate={handleNavigate}
             onOpenApply={handleOpenApply}
             onOpenProspectus={() => setProspectusOpen(true)}
@@ -100,11 +169,24 @@ export default function App() {
         )}
 
         {currentPage === 'notices' && (
-          <NoticesPage onOpenNotice={(notice) => setActiveNotice(notice)} />
+          <NoticesPage
+            notices={mergedNotices}
+            events={mergedEvents}
+            onOpenNotice={(notice) => setActiveNotice(notice)}
+          />
         )}
 
         {currentPage === 'campus' && (
           <CampusPage onSelectDepartment={(dept) => setSelectedDepartment(dept)} />
+        )}
+
+        {currentPage === 'dashboard' && (
+          <DashboardPage
+            liveNotices={liveNotices}
+            liveEvents={liveEvents}
+            onOpenApply={handleOpenApply}
+            onOpenNotice={(notice) => setActiveNotice(notice)}
+          />
         )}
       </main>
 
@@ -117,6 +199,7 @@ export default function App() {
       {applyProgram !== undefined && (
         <ApplyModal
           initialProgram={applyProgram ?? undefined}
+          onOpenDashboard={() => handleNavigate('dashboard')}
           onClose={() => setApplyProgram(undefined)}
         />
       )}
@@ -135,6 +218,7 @@ export default function App() {
       {portalTab && (
         <PortalModal
           initialTab={portalTab}
+          onOpenDashboard={() => handleNavigate('dashboard')}
           onClose={() => setPortalTab(null)}
         />
       )}
@@ -147,6 +231,7 @@ export default function App() {
         <DepartmentModal
           department={selectedDepartment}
           onApply={() => handleOpenApply()}
+          onAskQuestion={() => handleNavigate('dashboard')}
           onClose={() => setSelectedDepartment(null)}
         />
       )}
@@ -158,5 +243,15 @@ export default function App() {
         />
       )}
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <ErrorBoundary>
+      <FirebaseProvider>
+        <AppContent />
+      </FirebaseProvider>
+    </ErrorBoundary>
   );
 }

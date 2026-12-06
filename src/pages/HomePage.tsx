@@ -14,9 +14,11 @@ import {
   HOME_PROGRAMS,
   NOTICES,
 } from '../data/collegeData';
-import type { NoticeItem, PageRoute, ProgramLevel } from '../types/college';
+import type { CampusEventItem, NoticeItem, PageRoute, ProgramLevel } from '../types/college';
 
 interface HomePageProps {
+  notices?: NoticeItem[];
+  events?: CampusEventItem[];
   onNavigate: (page: PageRoute, sectionId?: string) => void;
   onOpenApply: (programTitle?: string) => void;
   onOpenProspectus: () => void;
@@ -26,6 +28,8 @@ interface HomePageProps {
 }
 
 export function HomePage({
+  notices = NOTICES,
+  events = CAMPUS_EVENTS,
   onNavigate,
   onOpenApply,
   onOpenProspectus,
@@ -307,7 +311,7 @@ export function HomePage({
               </div>
 
               <div className="flex flex-col gap-3">
-                {NOTICES.map((notice) => (
+                {notices.slice(0, 4).map((notice) => (
                   <button
                     key={notice.id}
                     type="button"
@@ -376,11 +380,11 @@ export function HomePage({
                   Upcoming Campus Events
                 </span>
                 <ul className="flex flex-col gap-3">
-                  {CAMPUS_EVENTS.slice(0, 2).map((evt, idx) => (
+                  {events.slice(0, 3).map((evt, idx) => (
                     <li
                       key={evt.id}
                       className={`flex items-center justify-between gap-4 ${
-                        idx === 0 ? 'pb-3 border-b border-light-outline-variant/60' : ''
+                        idx < Math.min(2, events.length - 1) ? 'pb-3 border-b border-light-outline-variant/60' : ''
                       }`}
                     >
                       <div>

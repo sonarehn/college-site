@@ -1,0 +1,523 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated student, faculty, or administrator profile with role metadata.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["student", "faculty", "admin"]
+        },
+        "prn": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "program": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Authoritative document marking a UID as a college administrator or IQAC staff member.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "designation": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "designation", "grantedAt"]
+    },
+    "AdmissionApplication": {
+      "title": "AdmissionApplication",
+      "description": "Online 2026-27 admission pre-registration submitted by an applicant.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "refNumber": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 32,
+          "pattern": "^KZSS/2026/APP-[0-9]{4,6}$"
+        },
+        "applicantName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 20,
+          "pattern": "^\\+?[0-9\\s-]{10,20}$"
+        },
+        "hscPercentage": {
+          "type": "number"
+        },
+        "program": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Open / General", "OBC / SBC", "SC / ST", "EWS"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Verified", "Shortlisted", "Admitted", "Rejected"]
+        },
+        "remarks": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "refNumber",
+        "applicantName",
+        "email",
+        "phone",
+        "hscPercentage",
+        "program",
+        "category",
+        "status",
+        "remarks",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CollegeNotice": {
+      "title": "CollegeNotice",
+      "description": "Official circular published on the K.Z.S. Science College Noticeboard.",
+      "type": "object",
+      "properties": {
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateBadge": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 16
+        },
+        "fullDate": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 40
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Admissions", "Examinations", "Scholarships", "Placements"]
+        },
+        "refCode": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 40
+        },
+        "fileSize": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24
+        },
+        "title": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 180
+        },
+        "issuedBy": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1200
+        },
+        "actionItems": {
+          "type": "array",
+          "description": "Up to 8 action bullet points (each max 300 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "authorUid",
+        "dateBadge",
+        "fullDate",
+        "category",
+        "refCode",
+        "fileSize",
+        "title",
+        "issuedBy",
+        "summary",
+        "actionItems",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CampusEvent": {
+      "title": "CampusEvent",
+      "description": "Upcoming academic, cultural, or NSS campus event.",
+      "type": "object",
+      "properties": {
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateBadge": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 16
+        },
+        "dateTime": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 60
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "venue": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 180
+        },
+        "details": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 600
+        },
+        "capacity": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "authorUid",
+        "dateBadge",
+        "dateTime",
+        "title",
+        "venue",
+        "details",
+        "capacity",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EventRsvp": {
+      "title": "EventRsvp",
+      "description": "Student or applicant RSVP registration for a campus event.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "eventId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "attendeeName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "attendeeEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Registered", "Cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "eventId", "attendeeName", "attendeeEmail", "status", "createdAt", "updatedAt"]
+    },
+    "StudentInquiry": {
+      "title": "StudentInquiry",
+      "description": "Student or applicant helpdesk inquiry, counseling request, or feedback ticket.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "senderEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "department": {
+          "type": "string",
+          "enum": ["Admissions", "Scholarships", "Examinations", "Computer Science", "General"]
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 140
+        },
+        "message": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Open", "In Review", "Resolved"]
+        },
+        "adminReply": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "senderName",
+        "senderEmail",
+        "department",
+        "subject",
+        "message",
+        "status",
+        "adminReply",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudentRecord": {
+      "title": "StudentRecord",
+      "description": "Academic portal record for an enrolled student (PRN, fee receipt, attendance, NEP credits).",
+      "type": "object",
+      "properties": {
+        "prn": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "program": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "semester": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "attendancePercent": {
+          "type": "number"
+        },
+        "nepCreditsEarned": {
+          "type": "number"
+        },
+        "nepCreditsTotal": {
+          "type": "number"
+        },
+        "feeStatus": {
+          "type": "string",
+          "enum": ["Paid", "Pending", "Scholarship Waiver"]
+        },
+        "receiptNumber": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "libraryStatus": {
+          "type": "string",
+          "enum": ["Active", "Renewal Due", "Inactive"]
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "prn",
+        "ownerUid",
+        "ownerEmail",
+        "studentName",
+        "program",
+        "semester",
+        "attendancePercent",
+        "nepCreditsEarned",
+        "nepCreditsTotal",
+        "feeStatus",
+        "receiptNumber",
+        "libraryStatus",
+        "updatedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles keyed by Firebase Auth UID."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Authorized admin/IQAC staff UIDs."
+    },
+    "/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/AdmissionApplication" },
+      "description": "Admissions 2026-27 applications submitted by verified users."
+    },
+    "/notices/{noticeId}": {
+      "schema": { "$ref": "#/entities/CollegeNotice" },
+      "description": "Official college circulars published by admins."
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/CampusEvent" },
+      "description": "Campus events calendar managed by admins."
+    },
+    "/events/{eventId}/rsvps/{rsvpUid}": {
+      "schema": { "$ref": "#/entities/EventRsvp" },
+      "description": "Per-user event RSVPs tied to parent event."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/StudentInquiry" },
+      "description": "Student helpdesk tickets and counseling inquiries."
+    },
+    "/studentRecords/{prnId}": {
+      "schema": { "$ref": "#/entities/StudentRecord" },
+      "description": "Enrolled student academic records (PRN, attendance, fees, credits)."
+    }
+  }
+}

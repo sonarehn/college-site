@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { ArrowRight, Calculator, CheckCircle2 } from 'lucide-react';
 import {
   ADMISSION_PROGRAMS,
   ADMISSION_TIMELINE,
@@ -9,6 +9,7 @@ import {
 import type { AdmissionStream, NoticeItem, PageRoute } from '../types/college';
 
 interface AdmissionsPageProps {
+  notices?: NoticeItem[];
   onNavigate: (page: PageRoute) => void;
   onOpenApply: (programTitle?: string) => void;
   onOpenProspectus: () => void;
@@ -16,15 +17,39 @@ interface AdmissionsPageProps {
 }
 
 export function AdmissionsPage({
+  notices = NOTICES,
   onNavigate,
   onOpenApply,
   onOpenProspectus,
   onOpenNotice,
 }: AdmissionsPageProps) {
   const [activeStream, setActiveStream] = useState<AdmissionStream>('science');
+  const [hscInput, setHscInput] = useState('78');
+  const [backgroundStream, setBackgroundStream] = useState<'science' | 'commerce' | 'arts'>('science');
 
   const filteredPrograms = ADMISSION_PROGRAMS.filter((p) => p.stream === activeStream);
-  const scholarshipNotice = NOTICES.find((n) => n.category === 'Scholarships');
+  const scholarshipNotice = notices.find((n) => n.category === 'Scholarships');
+
+  const eligibilityMatches = useMemo(() => {
+    const score = Number(hscInput);
+    if (Number.isNaN(score) || score < 35 || score > 100) return [];
+    return ADMISSION_PROGRAMS.map((prog) => {
+      const cutoffNum = Number.parseFloat(prog.cutoff2025);
+      const streamEligible =
+        prog.stream === 'arts' ||
+        prog.id === 'adm-baf' ||
+        prog.stream === backgroundStream;
+      const meetsMin = score >= 45;
+      const likelyRound1 = streamEligible && meetsMin && score >= cutoffNum;
+      const eligibleWaitlist = streamEligible && meetsMin && score < cutoffNum;
+      return {
+        prog,
+        streamEligible,
+        likelyRound1,
+        eligibleWaitlist,
+      };
+    }).filter((item) => item.streamEligible);
+  }, [hscInput, backgroundStream]);
 
   return (
     <>
@@ -174,6 +199,92 @@ export function AdmissionsPage({
                 </footer>
               </article>
             ))}
+          </div>
+
+          {/* Interactive Student Merit & Eligibility Estimator */}
+          <div className="mt-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-5">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="flex items-start gap-3">
+                <Calculator className="w-5 h-5 text-light-primary shrink-0 mt-1" />
+                <div>
+                  <span className="font-label text-xs uppercase tracking-wider text-light-primary">
+                    Interactive Applicant Tool
+                  </span>
+                  <h3 className="font-headline text-xl font-semibold text-light-on-surface">
+                    2026 Merit &amp; Eligibility Checker
+                  </h3>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <label className="flex items-center gap-2 text-xs font-label text-light-on-surface-variant">
+                  12th Stream:
+                  <select
+                    value={backgroundStream}
+                    onChange={(e) =>
+                      setBackgroundStream(e.target.value as 'science' | 'commerce' | 'arts')
+                    }
+                    className="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface text-sm text-light-on-surface"
+                  >
+                    <option value="science">HSC Science</option>
+                    <option value="commerce">HSC Commerce</option>
+                    <option value="arts">HSC Arts</option>
+                  </select>
+                </label>
+                <label className="flex items-center gap-2 text-xs font-label text-light-on-surface-variant">
+                  HSC %:
+                  <input
+                    type="number"
+                    min={35}
+                    max={100}
+                    step="0.5"
+                    value={hscInput}
+                    onChange={(e) => setHscInput(e.target.value)}
+                    className="w-24 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface text-sm tabular-nums text-light-on-surface"
+                  />
+                </label>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              {eligibilityMatches.map(({ prog, likelyRound1, eligibleWaitlist }) => (
+                <div
+                  key={prog.id}
+                  className="p-4 rounded border border-light-outline-variant bg-light-surface-container-low flex flex-col justify-between gap-3"
+                >
+                  <div>
+                    <span
+                      className={`font-label text-xs font-semibold uppercase ${
+                        likelyRound1
+                          ? 'text-light-tertiary'
+                          : eligibleWaitlist
+                          ? 'text-light-secondary'
+                          : 'text-light-error'
+                      }`}
+                    >
+                      {likelyRound1
+                        ? 'Likely Merit Round I'
+                        : eligibleWaitlist
+                        ? 'Round II / Counseling Eligible'
+                        : 'Below 45% Eligibility'}
+                    </span>
+                    <h4 className="font-headline text-sm font-semibold text-light-on-surface mt-1">
+                      {prog.title}
+                    </h4>
+                    <p className="font-body text-xs text-light-on-surface-variant tabular-nums mt-0.5">
+                      2025 Cut-off: {prog.cutoff2025} · {prog.annualFee}/yr
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onOpenApply(prog.title)}
+                    className="self-start font-label text-xs font-semibold text-light-primary hover:underline cursor-pointer"
+                  >
+                    Apply for this program →
+                  </button>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

@@ -1,9 +1,13 @@
 import { useState } from 'react';
 import { CalendarCheck, Download, Search } from 'lucide-react';
+import { useFirebase } from '../context/FirebaseContext';
 import { CAMPUS_EVENTS, NOTICES } from '../data/collegeData';
-import type { NoticeCategory, NoticeItem } from '../types/college';
+import { upsertEventRsvp } from '../services/collegeFirestore';
+import type { CampusEventItem, NoticeCategory, NoticeItem } from '../types/college';
 
 interface NoticesPageProps {
+  notices?: NoticeItem[];
+  events?: CampusEventItem[];
   onOpenNotice: (notice: NoticeItem) => void;
 }
 
@@ -15,14 +19,19 @@ const CATEGORIES: { id: NoticeCategory; label: string }[] = [
   { id: 'Placements', label: 'Placements' },
 ];
 
-export function NoticesPage({ onOpenNotice }: NoticesPageProps) {
+export function NoticesPage({
+  notices = NOTICES,
+  events = CAMPUS_EVENTS,
+  onOpenNotice,
+}: NoticesPageProps) {
+  const { user, profile } = useFirebase();
   const [selectedCategory, setSelectedCategory] = useState<NoticeCategory>('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [savedEvents, setSavedEvents] = useState<Record<string, boolean>>({});
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
-  const filteredNotices = NOTICES.filter((notice) => {
+  const filteredNotices = notices.filter((notice) => {
     const matchesCategory =
       selectedCategory === 'All' || notice.category === selectedCategory;
     const matchesSearch =
@@ -33,8 +42,22 @@ export function NoticesPage({ onOpenNotice }: NoticesPageProps) {
     return matchesCategory && matchesSearch;
   });
 
-  const toggleEventReminder = (eventId: string) => {
-    setSavedEvents((prev) => ({ ...prev, [eventId]: !prev[eventId] }));
+  const toggleEventReminder = async (evt: CampusEventItem) => {
+    const nextSaved = !savedEvents[evt.id];
+    setSavedEvents((prev) => ({ ...prev, [evt.id]: nextSaved }));
+    if (user && evt.isLive) {
+      try {
+        await upsertEventRsvp(
+          evt.id,
+          user.uid,
+          profile?.displayName ?? user.displayName ?? 'Student',
+          user.email ?? '',
+          nextSaved ? 'Registered' : 'Cancelled'
+        );
+      } catch {
+        // Keep optimistic UI state cleanly
+      }
+    }
   };
 
   return (
@@ -167,13 +190,13 @@ export function NoticesPage({ onOpenNotice }: NoticesPageProps) {
                   Upcoming Campus Events
                 </span>
                 <ul className="flex flex-col gap-4">
-                  {CAMPUS_EVENTS.map((evt, index) => {
+                  {events.map((evt, index) => {
                     const isSaved = Boolean(savedEvents[evt.id]);
                     return (
                       <li
                         key={evt.id}
                         className={`flex flex-col gap-1.5 ${
-                          index < CAMPUS_EVENTS.length - 1
+                          index < events.length - 1
                             ? 'pb-4 border-b border-light-outline-variant/60'
                             : ''
                         }`}
@@ -189,7 +212,7 @@ export function NoticesPage({ onOpenNotice }: NoticesPageProps) {
                         </p>
                         <button
                           type="button"
-                          onClick={() => toggleEventReminder(evt.id)}
+                          onClick={() => void toggleEventReminder(evt)}
                           className={`mt-1 self-start inline-flex items-center gap-1.5 font-label text-xs font-semibold transition-colors cursor-pointer ${
                             isSaved
                               ? 'text-light-tertiary'
@@ -197,7 +220,13 @@ export function NoticesPage({ onOpenNotice }: NoticesPageProps) {
                           }`}
                         >
                           <CalendarCheck className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>{isSaved ? 'Reminder Saved' : 'Save Event Reminder'}</span>
+                          <span>
+                            {isSaved
+                              ? user && evt.isLive
+                                ? 'RSVP Saved ✓'
+                                : 'Reminder Saved'
+                              : 'Save Event Reminder'}
+                          </span>
                         </button>
                       </li>
                     );

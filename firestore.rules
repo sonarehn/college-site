@@ -1,0 +1,409 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // =========================================================================
+    // Reusable Hardened Global Primitives
+    // =========================================================================
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(uid) {
+      return isVerifiedUser() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'hnsonare12@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // =========================================================================
+    // Validation Blueprints
+    // =========================================================================
+    function isValidUserProfile(data, uid) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'role', 'prn', 'program', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == uid && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100
+        && data.role in ['student', 'faculty', 'admin']
+        && (!('prn' in data) || (data.prn is string && data.prn.size() <= 32))
+        && (!('program' in data) || (data.program is string && data.program.size() <= 120))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminMarker(data, adminId) {
+      return data.keys().hasAll(['uid', 'email', 'designation', 'grantedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'designation', 'grantedAt'])
+        && data.uid is string && data.uid == adminId && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.designation is string && data.designation.size() >= 2 && data.designation.size() <= 80
+        && data.grantedAt is timestamp;
+    }
+
+    function isValidApplication(data) {
+      return data.keys().hasAll([
+          'ownerUid', 'refNumber', 'applicantName', 'email', 'phone',
+          'hscPercentage', 'program', 'category', 'status', 'remarks', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerUid', 'refNumber', 'applicantName', 'email', 'phone',
+          'hscPercentage', 'program', 'category', 'status', 'remarks', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerUid is string && isValidId(data.ownerUid)
+        && data.refNumber is string && data.refNumber.size() >= 10 && data.refNumber.size() <= 32
+        && data.refNumber.matches('^KZSS/2026/APP-[0-9]{4,6}$')
+        && data.applicantName is string && data.applicantName.size() >= 2 && data.applicantName.size() <= 100
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.phone is string && data.phone.size() >= 10 && data.phone.size() <= 20
+        && data.phone.matches('^\\+?[0-9\\s-]{10,20}$')
+        && data.hscPercentage is number && data.hscPercentage >= 35 && data.hscPercentage <= 100
+        && data.program is string && data.program.size() >= 3 && data.program.size() <= 140
+        && data.category in ['Open / General', 'OBC / SBC', 'SC / ST', 'EWS']
+        && data.status in ['Pending', 'Verified', 'Shortlisted', 'Admitted', 'Rejected']
+        && data.remarks is string && data.remarks.size() <= 400
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidNotice(data) {
+      return data.keys().hasAll([
+          'authorUid', 'dateBadge', 'fullDate', 'category', 'refCode',
+          'fileSize', 'title', 'issuedBy', 'summary', 'actionItems', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'authorUid', 'dateBadge', 'fullDate', 'category', 'refCode',
+          'fileSize', 'title', 'issuedBy', 'summary', 'actionItems', 'createdAt', 'updatedAt'
+        ])
+        && data.authorUid is string && isValidId(data.authorUid)
+        && data.dateBadge is string && data.dateBadge.size() >= 3 && data.dateBadge.size() <= 16
+        && data.fullDate is string && data.fullDate.size() >= 4 && data.fullDate.size() <= 40
+        && data.category in ['Admissions', 'Examinations', 'Scholarships', 'Placements']
+        && data.refCode is string && data.refCode.size() >= 5 && data.refCode.size() <= 40
+        && data.fileSize is string && data.fileSize.size() >= 3 && data.fileSize.size() <= 24
+        && data.title is string && data.title.size() >= 5 && data.title.size() <= 180
+        && data.issuedBy is string && data.issuedBy.size() >= 3 && data.issuedBy.size() <= 120
+        && data.summary is string && data.summary.size() >= 10 && data.summary.size() <= 1200
+        && data.actionItems is list && data.actionItems.size() >= 1 && data.actionItems.size() <= 8
+        && data.actionItems[0] is string && data.actionItems[0].size() <= 300
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCampusEvent(data) {
+      return data.keys().hasAll([
+          'authorUid', 'dateBadge', 'dateTime', 'title', 'venue', 'details', 'capacity', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'authorUid', 'dateBadge', 'dateTime', 'title', 'venue', 'details', 'capacity', 'createdAt', 'updatedAt'
+        ])
+        && data.authorUid is string && isValidId(data.authorUid)
+        && data.dateBadge is string && data.dateBadge.size() >= 3 && data.dateBadge.size() <= 16
+        && data.dateTime is string && data.dateTime.size() >= 5 && data.dateTime.size() <= 60
+        && data.title is string && data.title.size() >= 3 && data.title.size() <= 140
+        && data.venue is string && data.venue.size() >= 3 && data.venue.size() <= 180
+        && data.details is string && data.details.size() >= 5 && data.details.size() <= 600
+        && data.capacity is number && data.capacity >= 10 && data.capacity <= 5000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidEventRsvp(data, eventId, rsvpUid) {
+      return data.keys().hasAll(['uid', 'eventId', 'attendeeName', 'attendeeEmail', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'eventId', 'attendeeName', 'attendeeEmail', 'status', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == rsvpUid && isValidId(data.uid)
+        && data.eventId is string && data.eventId == eventId && isValidId(data.eventId)
+        && data.attendeeName is string && data.attendeeName.size() >= 2 && data.attendeeName.size() <= 100
+        && data.attendeeEmail is string && data.attendeeEmail.size() >= 3 && data.attendeeEmail.size() <= 160
+        && data.status in ['Registered', 'Cancelled']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidInquiry(data) {
+      return data.keys().hasAll([
+          'ownerUid', 'senderName', 'senderEmail', 'department', 'subject',
+          'message', 'status', 'adminReply', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerUid', 'senderName', 'senderEmail', 'department', 'subject',
+          'message', 'status', 'adminReply', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerUid is string && isValidId(data.ownerUid)
+        && data.senderName is string && data.senderName.size() >= 2 && data.senderName.size() <= 100
+        && data.senderEmail is string && data.senderEmail.size() >= 3 && data.senderEmail.size() <= 160
+        && data.department in ['Admissions', 'Scholarships', 'Examinations', 'Computer Science', 'General']
+        && data.subject is string && data.subject.size() >= 4 && data.subject.size() <= 140
+        && data.message is string && data.message.size() >= 10 && data.message.size() <= 1000
+        && data.status in ['Open', 'In Review', 'Resolved']
+        && data.adminReply is string && data.adminReply.size() <= 600
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidStudentRecord(data, prnId) {
+      return data.keys().hasAll([
+          'prn', 'ownerUid', 'ownerEmail', 'studentName', 'program', 'semester',
+          'attendancePercent', 'nepCreditsEarned', 'nepCreditsTotal',
+          'feeStatus', 'receiptNumber', 'libraryStatus', 'updatedByUid', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'prn', 'ownerUid', 'ownerEmail', 'studentName', 'program', 'semester',
+          'attendancePercent', 'nepCreditsEarned', 'nepCreditsTotal',
+          'feeStatus', 'receiptNumber', 'libraryStatus', 'updatedByUid', 'createdAt', 'updatedAt'
+        ])
+        && data.prn is string && data.prn == prnId && data.prn.size() >= 5 && data.prn.size() <= 32 && isValidId(data.prn)
+        && data.ownerUid is string && isValidId(data.ownerUid)
+        && data.ownerEmail is string && data.ownerEmail.size() >= 3 && data.ownerEmail.size() <= 160
+        && data.studentName is string && data.studentName.size() >= 2 && data.studentName.size() <= 100
+        && data.program is string && data.program.size() >= 3 && data.program.size() <= 140
+        && data.semester is string && data.semester.size() >= 2 && data.semester.size() <= 40
+        && data.attendancePercent is number && data.attendancePercent >= 0 && data.attendancePercent <= 100
+        && data.nepCreditsEarned is number && data.nepCreditsEarned >= 0 && data.nepCreditsEarned <= 200
+        && data.nepCreditsTotal is number && data.nepCreditsTotal >= 1 && data.nepCreditsTotal <= 200
+        && data.feeStatus in ['Paid', 'Pending', 'Scholarship Waiver']
+        && data.receiptNumber is string && data.receiptNumber.size() <= 40
+        && data.libraryStatus in ['Active', 'Renewal Due', 'Inactive']
+        && data.updatedByUid is string && isValidId(data.updatedByUid)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // =========================================================================
+    // Collection Rules
+    // =========================================================================
+
+    // Users (PII isolated to owner & admin)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (incoming().role == 'student' || isAdmin());
+      allow update: if isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            isOwner(userId)
+            && incoming().role == existing().role
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'prn', 'program', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // Admin Markers (strictly admin-only)
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (isOwner(adminId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(adminId)
+        && isAdmin()
+        && isValidAdminMarker(incoming(), adminId)
+        && incoming().grantedAt == request.time;
+      allow update: if isValidId(adminId)
+        && isAdmin()
+        && isValidAdminMarker(incoming(), adminId)
+        && incoming().uid == existing().uid;
+      allow delete: if isValidId(adminId) && isAdmin();
+    }
+
+    // Online Admissions 2026-27 (PII isolated to owner & admin)
+    match /applications/{applicationId} {
+      allow get: if isValidId(applicationId) && (isAdmin() || (isVerifiedUser() && existing().ownerUid == request.auth.uid));
+      allow list: if isAdmin() || (isVerifiedUser() && resource.data.ownerUid == request.auth.uid);
+      allow create: if isValidId(applicationId)
+        && isVerifiedUser()
+        && isValidApplication(incoming())
+        && incoming().ownerUid == request.auth.uid
+        && incoming().status == 'Pending'
+        && incoming().remarks == ''
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(applicationId)
+        && isVerifiedUser()
+        && isValidApplication(incoming())
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().refNumber == existing().refNumber
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            existing().ownerUid == request.auth.uid
+            && existing().status == 'Pending'
+            && incoming().status == 'Pending'
+            && incoming().remarks == existing().remarks
+            && incoming().diff(existing()).affectedKeys().hasOnly(['phone', 'program', 'category', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(applicationId) && isAdmin();
+    }
+
+    // Official College Notices (Public non-PII reads, Admin-only writes)
+    match /notices/{noticeId} {
+      allow get: if isValidId(noticeId);
+      allow list: if true;
+      allow create: if isValidId(noticeId)
+        && isAdmin()
+        && isValidNotice(incoming())
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(noticeId)
+        && isAdmin()
+        && isValidNotice(incoming())
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'dateBadge', 'fullDate', 'category', 'refCode', 'fileSize', 'title', 'issuedBy', 'summary', 'actionItems', 'updatedAt'
+        ]);
+      allow delete: if isValidId(noticeId) && isAdmin();
+    }
+
+    // Campus Events (Public non-PII reads, Admin-only writes)
+    match /events/{eventId} {
+      allow get: if isValidId(eventId);
+      allow list: if true;
+      allow create: if isValidId(eventId)
+        && isAdmin()
+        && isValidCampusEvent(incoming())
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(eventId)
+        && isAdmin()
+        && isValidCampusEvent(incoming())
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'dateBadge', 'dateTime', 'title', 'venue', 'details', 'capacity', 'updatedAt'
+        ]);
+      allow delete: if isValidId(eventId) && isAdmin();
+
+      // Event RSVPs Subcollection (Master Gate checks parent event existence)
+      match /rsvps/{rsvpUid} {
+        allow get: if isValidId(eventId) && isValidId(rsvpUid) && (isOwner(rsvpUid) || isAdmin());
+        allow list: if isValidId(eventId) && (isAdmin() || (isVerifiedUser() && resource.data.uid == request.auth.uid));
+        allow create: if isValidId(eventId) && isValidId(rsvpUid)
+          && isOwner(rsvpUid)
+          && isValidEventRsvp(incoming(), eventId, rsvpUid)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/events/$(eventId));
+        allow update: if isValidId(eventId) && isValidId(rsvpUid)
+          && isValidEventRsvp(incoming(), eventId, rsvpUid)
+          && incoming().uid == existing().uid
+          && incoming().eventId == existing().eventId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/events/$(eventId))
+          && (
+            isAdmin() ||
+            (
+              isOwner(rsvpUid)
+              && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+            )
+          );
+        allow delete: if isValidId(eventId) && isValidId(rsvpUid) && (isOwner(rsvpUid) || isAdmin());
+      }
+    }
+
+    // Student & Applicant Helpdesk Inquiries (PII isolated to owner & admin)
+    match /inquiries/{inquiryId} {
+      allow get: if isValidId(inquiryId) && (isAdmin() || (isVerifiedUser() && existing().ownerUid == request.auth.uid));
+      allow list: if isAdmin() || (isVerifiedUser() && resource.data.ownerUid == request.auth.uid);
+      allow create: if isValidId(inquiryId)
+        && isVerifiedUser()
+        && isValidInquiry(incoming())
+        && incoming().ownerUid == request.auth.uid
+        && incoming().status == 'Open'
+        && incoming().adminReply == ''
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(inquiryId)
+        && isVerifiedUser()
+        && isValidInquiry(incoming())
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().senderEmail == existing().senderEmail
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (
+            isAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminReply', 'updatedAt'])
+          ) ||
+          (
+            existing().ownerUid == request.auth.uid
+            && existing().status == 'Open'
+            && incoming().status == 'Open'
+            && incoming().adminReply == existing().adminReply
+            && incoming().diff(existing()).affectedKeys().hasOnly(['subject', 'message', 'department', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(inquiryId) && isAdmin();
+    }
+
+    // Student Academic Records (PRN-indexed, PII isolated to record owner or admin)
+    match /studentRecords/{prnId} {
+      allow get: if isValidId(prnId) && (
+        isAdmin() ||
+        (isVerifiedUser() && (existing().ownerUid == request.auth.uid || existing().ownerEmail == request.auth.token.email))
+      );
+      allow list: if isAdmin() || (
+        isVerifiedUser() && (resource.data.ownerUid == request.auth.uid || resource.data.ownerEmail == request.auth.token.email)
+      );
+      allow create: if isValidId(prnId)
+        && isAdmin()
+        && isValidStudentRecord(incoming(), prnId)
+        && incoming().updatedByUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(prnId)
+        && isAdmin()
+        && isValidStudentRecord(incoming(), prnId)
+        && incoming().prn == existing().prn
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedByUid == request.auth.uid
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'ownerUid', 'ownerEmail', 'studentName', 'program', 'semester',
+          'attendancePercent', 'nepCreditsEarned', 'nepCreditsTotal',
+          'feeStatus', 'receiptNumber', 'libraryStatus', 'updatedByUid', 'updatedAt'
+        ]);
+      allow delete: if isValidId(prnId) && isAdmin();
+    }
+  }
+}

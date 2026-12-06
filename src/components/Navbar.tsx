@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { LayoutDashboard, Menu, X } from 'lucide-react';
+import { useFirebase } from '../context/FirebaseContext';
 import { COLLEGE_IMAGES, INSTITUTION_INFO } from '../data/collegeData';
 import type { PageRoute } from '../types/college';
 
@@ -15,6 +16,7 @@ const NAV_ITEMS: { id: PageRoute; label: string }[] = [
   { id: 'admissions', label: 'Admissions' },
   { id: 'notices', label: 'Notices & Events' },
   { id: 'campus', label: 'Campus Life' },
+  { id: 'dashboard', label: 'Dashboard' },
 ];
 
 export function Navbar({
@@ -24,6 +26,7 @@ export function Navbar({
   onOpenPortal,
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { user, isAdmin } = useFirebase();
 
   const handleNavClick = (page: PageRoute, sectionId?: string) => {
     setMobileMenuOpen(false);
@@ -58,14 +61,20 @@ export function Navbar({
               onClick={() => onOpenPortal('faculty')}
               className="hidden sm:inline font-body text-[13px] text-light-inverse-on-surface hover:text-light-inverse-primary transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
             >
-              Faculty Login
+              {isAdmin ? 'IQAC Desk' : 'Faculty Login'}
             </button>
             <button
               type="button"
-              onClick={() => onOpenPortal('student')}
+              onClick={() =>
+                user ? handleNavClick('dashboard') : onOpenPortal('student')
+              }
               className="font-label text-xs sm:text-sm font-semibold text-light-inverse-primary hover:underline whitespace-nowrap shrink-0 cursor-pointer"
             >
-              Student Portal →
+              {user
+                ? isAdmin
+                  ? 'Admin Console →'
+                  : 'My Dashboard →'
+                : 'Student Portal →'}
             </button>
           </nav>
         </div>
@@ -96,7 +105,7 @@ export function Navbar({
             </div>
           </button>
 
-          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-8">
+          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-7">
             <button
               type="button"
               onClick={() => handleNavClick('home')}
@@ -115,13 +124,14 @@ export function Navbar({
                   key={item.id}
                   type="button"
                   onClick={() => handleNavClick(item.id)}
-                  className={`font-label text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 font-label text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                     isActive
                       ? 'text-light-primary underline underline-offset-8'
                       : 'text-light-on-surface-variant hover:text-light-primary'
                   }`}
                 >
-                  {item.label}
+                  {item.id === 'dashboard' && <LayoutDashboard className="w-3.5 h-3.5" aria-hidden="true" />}
+                  <span>{item.label}</span>
                 </button>
               );
             })}
@@ -197,6 +207,15 @@ export function Navbar({
               }`}
             >
               Departments &amp; Campus Life
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNavClick('dashboard')}
+              className={`py-2.5 px-2 text-left font-label text-sm font-semibold border-b border-light-outline-variant/50 cursor-pointer ${
+                currentPage === 'dashboard' ? 'text-light-primary' : 'text-light-on-surface'
+              }`}
+            >
+              Student &amp; Admin Dashboard
             </button>
             <div className="pt-2 flex items-center gap-4 px-2">
               <button
