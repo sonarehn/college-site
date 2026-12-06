@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-terracotta: #9E3B24;
+  --color-brand-ochre: #D9822B;
+  --color-light-primary: #7E240F;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #9E3B24;
+  --color-light-on-primary-container: #FFC7BA;
+  --color-light-secondary: #8F4E00;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FEA047;
+  --color-light-on-secondary-container: #6D3A00;
+  --color-light-tertiary: #004B5D;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #00647C;
+  --color-light-on-tertiary-container: #96DEFA;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #FCF9F4;
+  --color-light-on-background: #1C1C19;
+  --color-light-surface: #FCF9F4;
+  --color-light-surface-dim: #DCDAD5;
+  --color-light-surface-bright: #FCF9F4;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F6F3EE;
+  --color-light-surface-container: #F0EDE9;
+  --color-light-surface-container-high: #EBE8E3;
+  --color-light-surface-container-highest: #E5E2DD;
+  --color-light-on-surface: #1C1C19;
+  --color-light-surface-variant: #FBDCD5;
+  --color-light-on-surface-variant: #57423D;
+  --color-light-outline: #8A726C;
+  --color-light-outline-variant: #DDC0B9;
+  --color-light-inverse-surface: #31302D;
+  --color-light-inverse-on-surface: #F3F0EB;
+  --color-light-inverse-primary: #FFB4A3;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FCF9F4;
+    color: #1C1C19;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

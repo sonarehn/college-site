@@ -1,0 +1,678 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KZSS College — Academics, Admissions &amp; Campus Life</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1e02710872748edc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-terracotta': '#9E3B24',
+        'brand-ochre': '#D9822B',
+        'light-primary': '#7E240F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9E3B24',
+        'light-on-primary-container': '#FFC7BA',
+        'light-secondary': '#8F4E00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEA047',
+        'light-on-secondary-container': '#6D3A00',
+        'light-tertiary': '#004B5D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00647C',
+        'light-on-tertiary-container': '#96DEFA',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F4',
+        'light-on-background': '#1C1C19',
+        'light-surface': '#FCF9F4',
+        'light-surface-dim': '#DCDAD5',
+        'light-surface-bright': '#FCF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EE',
+        'light-surface-container': '#F0EDE9',
+        'light-surface-container-high': '#EBE8E3',
+        'light-surface-container-highest': '#E5E2DD',
+        'light-on-surface': '#1C1C19',
+        'light-surface-variant': '#FBDCD5',
+        'light-on-surface-variant': '#57423D',
+        'light-outline': '#8A726C',
+        'light-outline-variant': '#DDC0B9',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F3F0EB',
+        'light-inverse-primary': '#FFB4A3',
+        'dark-primary': '#FFB4A3',
+        'dark-on-primary': '#621000',
+        'dark-primary-container': '#9E3B24',
+        'dark-on-primary-container': '#FFC7BA',
+        'dark-secondary': '#FFB77A',
+        'dark-on-secondary': '#4C2700',
+        'dark-secondary-container': '#AC5E00',
+        'dark-on-secondary-container': '#FFF7F3',
+        'dark-tertiary': '#88D1EC',
+        'dark-on-tertiary': '#003543',
+        'dark-tertiary-container': '#00647C',
+        'dark-on-tertiary-container': '#96DEFA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E5E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#3A3936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1C1C19',
+        'dark-surface-container': '#20201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface': '#E5E2DD',
+        'dark-surface-variant': '#57423D',
+        'dark-on-surface-variant': '#DDC0B9',
+        'dark-outline': '#A58B85',
+        'dark-outline-variant': '#57423D',
+        'dark-inverse-surface': '#E5E2DD',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#A23E27',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Utility Bar -->
+    <div class="bg-light-inverse-surface text-light-inverse-on-surface border-b border-light-outline-variant/20">
+      <div class="max-w-7xl mx-auto px-page-margin py-2 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span class="font-label text-label-sm uppercase tracking-wider text-light-inverse-primary" data-design-text-token="label-sm">NAAC Accredited &#39;A+&#39;</span>
+          <span class="font-body text-body-sm text-light-inverse-on-surface/80" data-design-text-token="body-sm">Admissions Helpline: +91 22 2840 1920</span>
+        </div>
+        <nav aria-label="Portal links" class="flex items-center gap-gutter-lg">
+          <a href="#notices" class="font-body text-body-sm text-light-inverse-on-surface hover:text-light-inverse-primary transition-colors duration-state-change" data-design-text-token="body-sm">IQAC &amp; NIRF</a>
+          <a href="#portal" class="font-body text-body-sm text-light-inverse-on-surface hover:text-light-inverse-primary transition-colors duration-state-change" data-design-text-token="body-sm">Faculty Login</a>
+          <a href="#portal" class="font-label text-label-lg text-light-inverse-primary hover:underline" data-design-text-token="label-lg">Student Portal →</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main Sticky Header -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="#top" class="flex items-center gap-gutter-md shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC3wqMq6EcK2qmPG1NPqjwKs-735PsbY0PEaLc11zzBxQv8_XiLE4afJ6NKWbwpBMZPS_MWxWRXodkXYeV7L9JfdAcLsmgxY5ZQK4pm5HjE8rrZ5T9-1amUNCv_edCNxDLZ2rzMb1YzWrOT9JNw_6bFks5y99iCxfM2kcHXUbAQeVPbTgoXPmgSfIOSpBqMLOhAcqQcJ7LuupiaZnanfKIpTJ-AKTQxoZnNpicacc3D6DDOjA" alt="KZSS College Crest" class="w-11 h-11 rounded object-cover border border-light-outline-variant" data-stitch-original-src="1d4d3204a5638f80===../../images/kzss_crest.jpg">
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-on-surface leading-tight" data-design-text-token="title-lg">KZSS College</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Arts · Science · Commerce · Est. 1968</span>
+          </div>
+        </a>
+
+        <nav aria-label="Main navigation" class="flex items-center gap-gutter-xl">
+          <a href="#about" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">About</a>
+          <a href="#programs" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Programs</a>
+          <a href="#admissions" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Admissions</a>
+          <a href="#notices" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Notices &amp; Events</a>
+          <a href="#campus" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Campus Life</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Apply 2026</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- Editorial Hero Section -->
+      <section class="bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin py-section">
+          <div class="grid grid-cols-12 gap-gutter-xl items-center">
+            <div class="col-span-6 flex flex-col gap-gutter-lg">
+              <div class="flex items-center gap-gutter-sm">
+                <!-- COMPONENT: badge-accent -->
+                <span data-component-id="badge-accent" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+                  <span class="font-label text-label-sm uppercase tracking-wider" data-design-text-token="label-sm">Admissions Open 2026–27</span>
+                </span>
+                <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">UG &amp; PG MERIT ROUND I</span>
+              </div>
+
+              <h1 class="font-headline text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+                Grounded scholarship for curious minds.
+              </h1>
+
+              <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+                K.Z.S.S. College of Arts, Science &amp; Commerce combines five decades of academic rigour with modern computing labs, active faculty mentorship, and transparent merit-based admissions.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-gutter-md pt-2">
+                <!-- COMPONENT: button-with-icon -->
+                <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Apply for Admissions</span>
+                </button>
+
+                <!-- COMPONENT: button-secondary -->
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Explore Programs</span>
+                </button>
+              </div>
+
+              <!-- Key Institutional Stats -->
+              <div class="grid grid-cols-3 gap-gutter-lg pt-6 border-t border-light-outline-variant">
+                <div class="flex flex-col gap-1">
+                  <span class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">58+</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Years of Academic Legacy</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <span class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">24</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">UG, PG &amp; Diploma Streams</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <span class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">94%</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Placement &amp; Higher Studies</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-span-6">
+              <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC80L8D1E7zaxkNjA-tr0Yf09xTNGoT8NLzjdEw-_jlJn4_2MsB9MNKsEEWytF_aUA5cq_7ybtfpOew5mdZhTTmkVspJpjRYWz6UEpfdwBIaBhfX4r3YOPpLFZaitPiLE2q8ex9u_MBlYhdL6v0iI5mNZsP7L8B3ctIlmfaXz2jGpGctF9-MF3vzKZXZASnwA0tBBRCQ73p5xyl1rtx90IYLNe3q9ZgQ6GnpgzpJiHHlZ2WfaEL" alt="Sunlit courtyard and terracotta colonnades of KZSS College campus" class="w-full h-[440px] object-cover" data-stitch-original-src="2d21cc4676f43cc8===../../images/campus_hero.jpg">
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick-Action Dock -->
+          <div id="admissions" class="mt-10 grid grid-cols-4 gap-gutter-md">
+            <!-- COMPONENT: card-interactive -->
+            <a href="#admissions" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex items-start justify-between gap-gutter-md hover:border-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-1">
+                <span class="material-symbols-outlined text-light-primary text-[22px] mb-1" aria-hidden="true">how_to_reg</span>
+                <h2 class="font-headline text-title-md text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-md">Admissions 2026</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Merit schedules &amp; online form</p>
+              </div>
+              <span class="material-symbols-outlined text-light-primary text-[20px] shrink-0" aria-hidden="true">arrow_outward</span>
+            </a>
+
+            <a href="#programs" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex items-start justify-between gap-gutter-md hover:border-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-1">
+                <span class="material-symbols-outlined text-light-primary text-[22px] mb-1" aria-hidden="true">menu_book</span>
+                <h2 class="font-headline text-title-md text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-md">Academic Programs</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Syllabus, intake &amp; eligibility</p>
+              </div>
+              <span class="material-symbols-outlined text-light-primary text-[20px] shrink-0" aria-hidden="true">arrow_outward</span>
+            </a>
+
+            <a href="#notices" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex items-start justify-between gap-gutter-md hover:border-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-1">
+                <span class="material-symbols-outlined text-light-primary text-[22px] mb-1" aria-hidden="true">event_note</span>
+                <h2 class="font-headline text-title-md text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-md">Exams &amp; Circulars</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Timetables, results &amp; forms</p>
+              </div>
+              <span class="material-symbols-outlined text-light-primary text-[20px] shrink-0" aria-hidden="true">arrow_outward</span>
+            </a>
+
+            <a id="portal" href="#portal" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex items-start justify-between gap-gutter-md hover:border-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-1">
+                <span class="material-symbols-outlined text-light-primary text-[22px] mb-1" aria-hidden="true">account_circle</span>
+                <h2 class="font-headline text-title-md text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-md">Student Portal</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Fee receipts &amp; attendance</p>
+              </div>
+              <span class="material-symbols-outlined text-light-primary text-[20px] shrink-0" aria-hidden="true">arrow_outward</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Academic Programs Section -->
+      <section id="programs" class="bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin py-section">
+          <div class="flex items-end justify-between gap-gutter-lg mb-8">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm uppercase tracking-wider text-light-primary" data-design-text-token="label-sm">Academic Faculties</span>
+              <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Programs built for depth and career readiness</h2>
+            </div>
+            <!-- COMPONENT: button-tertiary -->
+            <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-3 py-2 rounded text-light-primary hover:bg-light-surface-variant/40 transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Download Prospectus 2026 →</span>
+            </button>
+          </div>
+
+          <!-- COMPONENT: tabs-horizontal -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+            <div role="tablist" aria-label="Academic program levels" class="inline-flex flex-wrap items-center gap-1 p-1 rounded-md bg-light-surface-container border border-light-outline-variant mb-8">
+              <button role="tab" id="tab-ug" aria-selected="true" aria-controls="panel-ug" tabindex="0" class="program-tab px-4 py-2 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant/60 transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Undergraduate (UG)</span>
+              </button>
+              <button role="tab" id="tab-pg" aria-selected="false" aria-controls="panel-pg" tabindex="-1" class="program-tab px-4 py-2 rounded text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Postgraduate (PG)</span>
+              </button>
+              <button role="tab" id="tab-cert" aria-selected="false" aria-controls="panel-cert" tabindex="-1" class="program-tab px-4 py-2 rounded text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Skill Diplomas</span>
+              </button>
+            </div>
+
+            <!-- Panel: UG -->
+            <div role="tabpanel" id="panel-ug" aria-labelledby="tab-ug" tabindex="0" class="program-panel grid grid-cols-2 gap-gutter-lg items-stretch">
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col justify-between gap-gutter-md h-full">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-label text-label-sm text-light-tertiary uppercase tracking-wider" data-design-text-token="label-sm">B.Sc. · 3 / 4 Years NEP</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">240 Seats</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Faculty of Science &amp; Biotechnology</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Specializations in Physics, Chemistry, Microbiology, and Biotechnology with dedicated research lab hours.
+                  </p>
+                </div>
+                <footer class="pt-3 border-t border-light-outline-variant/60 flex items-center justify-between">
+                  <a href="#admissions" class="font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">View Eligibility &amp; Syllabus →</a>
+                </footer>
+              </article>
+
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col justify-between gap-gutter-md h-full">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-label text-label-sm text-light-tertiary uppercase tracking-wider" data-design-text-token="label-sm">BCA · B.Sc. CS · 3 Years</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">180 Seats</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">School of Computer Applications</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Full-stack software engineering, cloud fundamentals, data structures, and final-year industry capstone internships.
+                  </p>
+                </div>
+                <footer class="pt-3 border-t border-light-outline-variant/60 flex items-center justify-between">
+                  <a href="#admissions" class="font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">View Eligibility &amp; Syllabus →</a>
+                </footer>
+              </article>
+
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col justify-between gap-gutter-md h-full">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-label text-label-sm text-light-tertiary uppercase tracking-wider" data-design-text-token="label-sm">B.Com. · BAF · 3 / 4 Years</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">360 Seats</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Faculty of Commerce &amp; Finance</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Financial accounting, corporate taxation, banking, and CA/CS foundation alignment with practitioner seminars.
+                  </p>
+                </div>
+                <footer class="pt-3 border-t border-light-outline-variant/60 flex items-center justify-between">
+                  <a href="#admissions" class="font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">View Eligibility &amp; Syllabus →</a>
+                </footer>
+              </article>
+
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col justify-between gap-gutter-md h-full">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-label text-label-sm text-light-tertiary uppercase tracking-wider" data-design-text-token="label-sm">B.A. Honours · 3 / 4 Years</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">240 Seats</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Faculty of Arts &amp; Humanities</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Economics, Psychology, English Literature, and Political Science with seminar-based critical writing.
+                  </p>
+                </div>
+                <footer class="pt-3 border-t border-light-outline-variant/60 flex items-center justify-between">
+                  <a href="#admissions" class="font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">View Eligibility &amp; Syllabus →</a>
+                </footer>
+              </article>
+            </div>
+
+            <!-- Panel: PG -->
+            <div role="tabpanel" id="panel-pg" aria-labelledby="tab-pg" tabindex="0" hidden class="program-panel grid grid-cols-2 gap-gutter-lg items-stretch">
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col justify-between gap-gutter-md h-full">
+                <div class="flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-sm text-light-tertiary uppercase tracking-wider" data-design-text-token="label-sm">M.Sc. · 2 Years</span>
+                  <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">M.Sc. Computer Science &amp; Organic Chemistry</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Advanced research dissertation, machine learning electives, and analytical instrumentation labs.</p>
+                </div>
+                <footer class="pt-3 border-t border-light-outline-variant/60">
+                  <a href="#admissions" class="font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">View PG Entrance Dates →</a>
+                </footer>
+              </article>
+
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col justify-between gap-gutter-md h-full">
+                <div class="flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-sm text-light-tertiary uppercase tracking-wider" data-design-text-token="label-sm">M.Com. · M.A. · 2 Years</span>
+                  <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">M.Com. Accountancy &amp; M.A. Economics</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Quantitative econometrics, corporate finance, and policy research fellowships.</p>
+                </div>
+                <footer class="pt-3 border-t border-light-outline-variant/60">
+                  <a href="#admissions" class="font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">View PG Entrance Dates →</a>
+                </footer>
+              </article>
+            </div>
+
+            <!-- Panel: Skill Diplomas -->
+            <div role="tabpanel" id="panel-cert" aria-labelledby="tab-cert" tabindex="0" hidden class="program-panel grid grid-cols-2 gap-gutter-lg items-stretch">
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col justify-between gap-gutter-md h-full">
+                <div class="flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-sm text-light-tertiary uppercase tracking-wider" data-design-text-token="label-sm">6 Months · Evening Batch</span>
+                  <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Certificate in TallyPrime, GST &amp; Financial Modeling</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Practical compliance workflows and spreadsheet modeling open to all degree students.</p>
+                </div>
+                <footer class="pt-3 border-t border-light-outline-variant/60">
+                  <a href="#admissions" class="font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">Enroll for July Cohort →</a>
+                </footer>
+              </article>
+
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col justify-between gap-gutter-md h-full">
+                <div class="flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-sm text-light-tertiary uppercase tracking-wider" data-design-text-token="label-sm">1 Year · UGC NSQF</span>
+                  <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Diploma in Applied Data Analytics</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Python, SQL, and visualization projects mentored by industry alumni.</p>
+                </div>
+                <footer class="pt-3 border-t border-light-outline-variant/60">
+                  <a href="#admissions" class="font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">Enroll for July Cohort →</a>
+                </footer>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Noticeboard & Principal's Note / Events -->
+      <section id="notices" class="bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin py-section">
+          <div class="grid grid-cols-12 gap-gutter-xl">
+            <!-- Noticeboard (7 cols) -->
+            <div class="col-span-7 flex flex-col gap-gutter-lg">
+              <div class="flex items-end justify-between gap-gutter-md">
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm uppercase tracking-wider text-light-primary" data-design-text-token="label-sm">Official Circulars</span>
+                  <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Noticeboard</h2>
+                </div>
+                <a href="#notices" class="font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">View All Notices →</a>
+              </div>
+
+              <!-- Notice Rows -->
+              <div class="flex flex-col gap-gutter-sm">
+                <a href="#notices" class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+                  <div class="flex items-center gap-gutter-md">
+                    <div class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-center shrink-0">
+                      <span class="block font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">18 JUN</span>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                      <div class="flex items-center gap-gutter-sm">
+                        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant">
+                          <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Admissions</span>
+                        </span>
+                        <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">REF: ADM/2026/14</span>
+                      </div>
+                      <h3 class="font-headline text-title-md text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-md">First Year UG Merit List I &amp; Document Verification Schedule</h3>
+                    </div>
+                  </div>
+                  <span class="material-symbols-outlined text-light-primary text-[20px] shrink-0" aria-hidden="true">download</span>
+                </a>
+
+                <a href="#notices" class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+                  <div class="flex items-center gap-gutter-md">
+                    <div class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-center shrink-0">
+                      <span class="block font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">15 JUN</span>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                      <div class="flex items-center gap-gutter-sm">
+                        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant">
+                          <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Examinations</span>
+                        </span>
+                        <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">REF: EXM/2026/08</span>
+                      </div>
+                      <h3 class="font-headline text-title-md text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-md">Revised Semester IV &amp; VI ATKT Practical Timetable (Summer 2026)</h3>
+                    </div>
+                  </div>
+                  <span class="material-symbols-outlined text-light-primary text-[20px] shrink-0" aria-hidden="true">download</span>
+                </a>
+
+                <a href="#notices" class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+                  <div class="flex items-center gap-gutter-md">
+                    <div class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-center shrink-0">
+                      <span class="block font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">11 JUN</span>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                      <div class="flex items-center gap-gutter-sm">
+                        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant">
+                          <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Scholarships</span>
+                        </span>
+                        <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">REF: SCH/2026/03</span>
+                      </div>
+                      <h3 class="font-headline text-title-md text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-md">State Post-Matric &amp; EBC Fee Concession Portal Renewal Notice</h3>
+                    </div>
+                  </div>
+                  <span class="material-symbols-outlined text-light-primary text-[20px] shrink-0" aria-hidden="true">download</span>
+                </a>
+
+                <a href="#notices" class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+                  <div class="flex items-center gap-gutter-md">
+                    <div class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-center shrink-0">
+                      <span class="block font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">06 JUN</span>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                      <div class="flex items-center gap-gutter-sm">
+                        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant">
+                          <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Placement</span>
+                        </span>
+                        <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">REF: PLC/2026/19</span>
+                      </div>
+                      <h3 class="font-headline text-title-md text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-md">Campus Recruitment Drive: Junior Analysts &amp; Software Trainees</h3>
+                    </div>
+                  </div>
+                  <span class="material-symbols-outlined text-light-primary text-[20px] shrink-0" aria-hidden="true">download</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Principal's Welcome & Upcoming Events (5 cols) -->
+            <div id="about" class="col-span-5 flex flex-col gap-gutter-lg">
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-gutter-md">
+                <span class="font-label text-label-sm uppercase tracking-wider text-light-primary" data-design-text-token="label-sm">From the Principal&#39;s Desk</span>
+                <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">“Education here is measured by curiosity, character, and community.”</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Welcome to the 2026–27 academic session. With NEP 2020 multidisciplinary pathways and upgraded research laboratories, our faculty remains committed to mentoring every student from classroom to career.
+                </p>
+                <div class="pt-3 border-t border-light-outline-variant flex items-center justify-between">
+                  <div>
+                    <p class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Dr. Arvind Kulkarni</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Principal, KZSS College</p>
+                  </div>
+                  <a href="#about" class="font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">Read Message →</a>
+                </div>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-gutter-md">
+                <span class="font-label text-label-sm uppercase tracking-wider text-light-secondary" data-design-text-token="label-sm">Upcoming Campus Events</span>
+                <ul class="flex flex-col gap-gutter-sm">
+                  <li class="flex items-center justify-between gap-gutter-md pb-3 border-b border-light-outline-variant/60">
+                    <div>
+                      <p class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">First Year Orientation Day</p>
+                      <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Main Auditorium · 10:00 AM</p>
+                    </div>
+                    <span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">02 JUL</span>
+                  </li>
+                  <li class="flex items-center justify-between gap-gutter-md">
+                    <div>
+                      <p class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Inter-Collegiate Science Symposium</p>
+                      <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Science Block · Registration Open</p>
+                    </div>
+                    <span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">19 JUL</span>
+                  </li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Campus Life & Facilities -->
+      <section id="campus" class="bg-light-surface-container-low">
+        <div class="max-w-7xl mx-auto px-page-margin py-section">
+          <div class="flex flex-col gap-gutter-sm mb-8">
+            <span class="font-label text-label-sm uppercase tracking-wider text-light-primary" data-design-text-token="label-sm">Campus &amp; Facilities</span>
+            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Spaces designed for focused study and collaboration</h2>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-lg">
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC80L8D1E7zaxkNjA-tr0Yf09xTNGoT8NLzjdEw-_jlJn4_2MsB9MNKsEEWytF_aUA5cq_7ybtfpOew5mdZhTTmkVspJpjRYWz6UEpfdwBIaBhfX4r3YOPpLFZaitPiLE2q8ex9u_MBlYhdL6v0iI5mNZsP7L8B3ctIlmfaXz2jGpGctF9-MF3vzKZXZASnwA0tBBRCQ73p5xyl1rtx90IYLNe3q9ZgQ6GnpgzpJiHHlZ2WfaEL" alt="K.Z.S. Science College main academic building in Bramhani, Kalmeshwar" class="w-full h-64 object-cover" data-stitch-original-src="2d21cc4676f43cc8===../../images/campus_hero.jpg">
+              <div class="p-6 flex flex-col gap-gutter-sm">
+                <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Academic Block &amp; Science Laboratories</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Dedicated Physics, Chemistry, Zoology, and Computer Science laboratories alongside the Central Library and NSS unit.
+                </p>
+              </div>
+            </article>
+
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1OkoDEiTvaPfkvuiYh1_yxry2Hb_8g316V5EbVRtgjfctAAMjXjjMeuYTprWA1nG5dzbRVeUwOWmPaSOryON6qfFVOcpDgeNtFZB_Dv_mJ3htwayT9aRT4p68-DCVZAYaJmvMfXS-Z66yvtHXYOQn1opoAN48sS-rPBvXspaykCdQF1vUEadz6_-39K2Ipbi6DVd-0kdrpOFBoX4pG9nAL_Mfr2gkYjNE0TkSKy_j_TRnbyugD0Zk_A" alt="K.Z.S. Science College Indoor Stadium in Bramhani, Kalmeshwar" class="w-full h-64 object-cover" data-stitch-original-src="4084951d495a657b===../../images/campus_stadium.jpg">
+              <div class="p-6 flex flex-col gap-gutter-sm">
+                <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">K.Z.S. Science College Indoor Stadium</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  All-weather indoor sports complex hosting inter-collegiate tournaments, athletics, and annual student gatherings.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light-inverse-surface text-light-inverse-on-surface border-t border-light-outline-variant/20">
+      <div class="max-w-7xl mx-auto px-page-margin py-section">
+        <div class="grid grid-cols-12 gap-gutter-xl pb-8 border-b border-light-inverse-on-surface/15">
+          <div class="col-span-5 flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC3wqMq6EcK2qmPG1NPqjwKs-735PsbY0PEaLc11zzBxQv8_XiLE4afJ6NKWbwpBMZPS_MWxWRXodkXYeV7L9JfdAcLsmgxY5ZQK4pm5HjE8rrZ5T9-1amUNCv_edCNxDLZ2rzMb1YzWrOT9JNw_6bFks5y99iCxfM2kcHXUbAQeVPbTgoXPmgSfIOSpBqMLOhAcqQcJ7LuupiaZnanfKIpTJ-AKTQxoZnNpicacc3D6DDOjA" alt="KZSS College Crest" class="w-10 h-10 rounded object-cover" data-stitch-original-src="1d4d3204a5638f80===../../images/kzss_crest.jpg">
+              <div>
+                <p class="font-headline text-title-lg text-light-inverse-on-surface" data-design-text-token="title-lg">K.Z.S. Science College</p>
+                <p class="font-body text-body-sm text-light-inverse-on-surface/75" data-design-text-token="body-sm">Affiliated to R.T.M. Nagpur University · Est. 1992</p>
+              </div>
+            </div>
+            <p class="font-body text-body-sm text-light-inverse-on-surface/80 max-w-sm" data-design-text-token="body-sm">
+              Bramhani – Kalmeshwar, Dist. Nagpur · info@kzsscollege.edu.in · 07118-271167 / 9823745562
+            </p>
+          </div>
+
+          <div class="col-span-2 flex flex-col gap-gutter-sm">
+            <p class="font-label text-label-sm uppercase tracking-wider text-light-inverse-primary" data-design-text-token="label-sm">Academics</p>
+            <a href="#programs" class="font-body text-body-sm text-light-inverse-on-surface/85 hover:text-light-inverse-primary" data-design-text-token="body-sm">UG Programs</a>
+            <a href="#programs" class="font-body text-body-sm text-light-inverse-on-surface/85 hover:text-light-inverse-primary" data-design-text-token="body-sm">PG Programs</a>
+            <a href="#programs" class="font-body text-body-sm text-light-inverse-on-surface/85 hover:text-light-inverse-primary" data-design-text-token="body-sm">Skill Diplomas</a>
+          </div>
+
+          <div class="col-span-2 flex flex-col gap-gutter-sm">
+            <p class="font-label text-label-sm uppercase tracking-wider text-light-inverse-primary" data-design-text-token="label-sm">Students</p>
+            <a href="#notices" class="font-body text-body-sm text-light-inverse-on-surface/85 hover:text-light-inverse-primary" data-design-text-token="body-sm">Noticeboard</a>
+            <a href="#notices" class="font-body text-body-sm text-light-inverse-on-surface/85 hover:text-light-inverse-primary" data-design-text-token="body-sm">Exam Timetables</a>
+            <a href="#portal" class="font-body text-body-sm text-light-inverse-on-surface/85 hover:text-light-inverse-primary" data-design-text-token="body-sm">Student Portal</a>
+          </div>
+
+          <div class="col-span-3 flex flex-col gap-gutter-sm">
+            <p class="font-label text-label-sm uppercase tracking-wider text-light-inverse-primary" data-design-text-token="label-sm">Governance</p>
+            <a href="#about" class="font-body text-body-sm text-light-inverse-on-surface/85 hover:text-light-inverse-primary" data-design-text-token="body-sm">IQAC &amp; Accreditation</a>
+            <a href="#about" class="font-body text-body-sm text-light-inverse-on-surface/85 hover:text-light-inverse-primary" data-design-text-token="body-sm">Anti-Ragging &amp; Grievance Cell</a>
+            <a href="#about" class="font-body text-body-sm text-light-inverse-on-surface/85 hover:text-light-inverse-primary" data-design-text-token="body-sm">RTI Disclosures</a>
+          </div>
+        </div>
+
+        <div class="pt-6 flex items-center justify-between">
+          <span class="font-body text-body-sm text-light-inverse-on-surface/70" data-design-text-token="body-sm">© 2026 K.Z.S.S. College. All rights reserved.</span>
+          <span class="font-label text-label-sm text-light-inverse-on-surface/70" data-design-text-token="label-sm">kzsscollege.edu.in</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.program-tab');
+      const panels = document.querySelectorAll('.program-panel');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.setAttribute('tabindex', '-1');
+            t.classList.remove('bg-light-surface-container-lowest', 'text-light-primary', 'border', 'border-light-outline-variant/60');
+            t.classList.add('text-light-on-surface-variant');
+          });
+          panels.forEach((p) => p.setAttribute('hidden', ''));
+          tab.setAttribute('aria-selected', 'true');
+          tab.setAttribute('tabindex', '0');
+          tab.classList.add('bg-light-surface-container-lowest', 'text-light-primary', 'border', 'border-light-outline-variant/60');
+          tab.classList.remove('text-light-on-surface-variant');
+          const target = document.getElementById(tab.getAttribute('aria-controls'));
+          if (target) target.removeAttribute('hidden');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KZSS College — Admissions &amp; Programs (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1e02710872748edc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-terracotta': '#9E3B24',
+        'brand-ochre': '#D9822B',
+        'light-primary': '#7E240F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9E3B24',
+        'light-on-primary-container': '#FFC7BA',
+        'light-secondary': '#8F4E00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEA047',
+        'light-on-secondary-container': '#6D3A00',
+        'light-tertiary': '#004B5D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00647C',
+        'light-on-tertiary-container': '#96DEFA',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F4',
+        'light-on-background': '#1C1C19',
+        'light-surface': '#FCF9F4',
+        'light-surface-dim': '#DCDAD5',
+        'light-surface-bright': '#FCF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EE',
+        'light-surface-container': '#F0EDE9',
+        'light-surface-container-high': '#EBE8E3',
+        'light-surface-container-highest': '#E5E2DD',
+        'light-on-surface': '#1C1C19',
+        'light-surface-variant': '#FBDCD5',
+        'light-on-surface-variant': '#57423D',
+        'light-outline': '#8A726C',
+        'light-outline-variant': '#DDC0B9',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F3F0EB',
+        'light-inverse-primary': '#FFB4A3',
+        'dark-primary': '#FFB4A3',
+        'dark-on-primary': '#621000',
+        'dark-primary-container': '#9E3B24',
+        'dark-on-primary-container': '#FFC7BA',
+        'dark-secondary': '#FFB77A',
+        'dark-on-secondary': '#4C2700',
+        'dark-secondary-container': '#AC5E00',
+        'dark-on-secondary-container': '#FFF7F3',
+        'dark-tertiary': '#88D1EC',
+        'dark-on-tertiary': '#003543',
+        'dark-tertiary-container': '#00647C',
+        'dark-on-tertiary-container': '#96DEFA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E5E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#3A3936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1C1C19',
+        'dark-surface-container': '#20201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface': '#E5E2DD',
+        'dark-surface-variant': '#57423D',
+        'dark-on-surface-variant': '#DDC0B9',
+        'dark-outline': '#A58B85',
+        'dark-outline-variant': '#57423D',
+        'dark-inverse-surface': '#E5E2DD',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#A23E27',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Compact Mobile Announcement Bar -->
+    <div class="bg-light-inverse-surface text-light-inverse-on-surface px-gutter-md py-2 flex items-center justify-between gap-gutter-sm">
+      <span class="font-label text-label-sm uppercase tracking-wider text-light-inverse-primary" data-design-text-token="label-sm">NAAC A+ · Admissions Open</span>
+      <a href="#portal" class="font-label text-label-sm text-light-inverse-on-surface underline" data-design-text-token="label-sm">Portal →</a>
+    </div>
+
+    <!-- Mobile Sticky Header -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="px-gutter-md h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="#top" class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC3wqMq6EcK2qmPG1NPqjwKs-735PsbY0PEaLc11zzBxQv8_XiLE4afJ6NKWbwpBMZPS_MWxWRXodkXYeV7L9JfdAcLsmgxY5ZQK4pm5HjE8rrZ5T9-1amUNCv_edCNxDLZ2rzMb1YzWrOT9JNw_6bFks5y99iCxfM2kcHXUbAQeVPbTgoXPmgSfIOSpBqMLOhAcqQcJ7LuupiaZnanfKIpTJ-AKTQxoZnNpicacc3D6DDOjA" alt="KZSS College Crest" class="w-9 h-9 rounded object-cover border border-light-outline-variant" data-stitch-original-src="1d4d3204a5638f80===../../images/kzss_crest.jpg">
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">KZSS College</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Est. 1968</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-3.5 py-2 rounded bg-light-primary text-light-on-primary">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Apply</span>
+          </button>
+          <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav-drawer" hidden aria-label="Mobile navigation" class="border-t border-light-outline-variant bg-light-surface-container-low px-gutter-md py-4 flex flex-col gap-gutter-sm">
+        <a href="#about" class="py-2 font-label text-label-lg text-light-on-surface border-b border-light-outline-variant/50" data-design-text-token="label-lg">About &amp; Principal&#39;s Desk</a>
+        <a href="#programs" class="py-2 font-label text-label-lg text-light-primary border-b border-light-outline-variant/50" data-design-text-token="label-lg">Academic Programs</a>
+        <a href="#admissions" class="py-2 font-label text-label-lg text-light-primary border-b border-light-outline-variant/50" data-design-text-token="label-lg">Admissions 2026</a>
+        <a href="#notices" class="py-2 font-label text-label-lg text-light-on-surface border-b border-light-outline-variant/50" data-design-text-token="label-lg">Notices &amp; Events</a>
+        <a href="#campus" class="py-2 font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Campus Life</a>
+      </nav>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- Page Header -->
+      <section id="admissions" class="bg-light-surface border-b border-light-outline-variant px-gutter-md py-6 flex flex-col gap-gutter-md">
+        <span data-component-id="badge-accent" data-component-type="badge" data-component-variant="warning" role="status" class="self-start inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+          <span class="font-label text-label-sm uppercase tracking-wider" data-design-text-token="label-sm">Merit Round I Open</span>
+        </span>
+        <h1 class="font-headline text-display-lg-mobile text-light-on-surface text-balance" data-design-text-token="display-lg-mobile">Admissions &amp; Programs</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Merit-based admissions across 24 UG, PG, and skill diploma programs for 2026–27.
+        </p>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-5 py-3 rounded bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Start Online Application</span>
+          </button>
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-5 py-3 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Download Prospectus</span>
+          </button>
+        </div>
+
+        <!-- Compact 4-Step Timeline -->
+        <div class="grid grid-cols-2 gap-gutter-sm pt-2">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">1 · 10–17 JUN</span>
+            <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Pre-Register</span>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">2 · 18 JUN</span>
+            <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Merit List I</span>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">3 · 19–24 JUN</span>
+            <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Verification</span>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">4 · BY 30 JUN</span>
+            <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Fee Payment</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Program Directory -->
+      <section id="programs" class="bg-light-surface-container-low border-b border-light-outline-variant px-gutter-md py-8 flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">Eligibility &amp; Fees</h2>
+
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+          <div role="tablist" aria-label="Filter programs by faculty" class="grid grid-cols-3 gap-1 p-1 rounded-md bg-light-surface-container border border-light-outline-variant mb-5">
+            <button role="tab" id="m-tab-sci" aria-selected="true" aria-controls="m-panel-sci" tabindex="0" class="m-adm-tab py-2 px-2 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant/60">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Science</span>
+            </button>
+            <button role="tab" id="m-tab-comm" aria-selected="false" aria-controls="m-panel-comm" tabindex="-1" class="m-adm-tab py-2 px-2 rounded text-light-on-surface-variant">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Commerce</span>
+            </button>
+            <button role="tab" id="m-tab-arts" aria-selected="false" aria-controls="m-panel-arts" tabindex="-1" class="m-adm-tab py-2 px-2 rounded text-light-on-surface-variant">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Arts</span>
+            </button>
+          </div>
+
+          <div role="tabpanel" id="m-panel-sci" aria-labelledby="m-tab-sci" tabindex="0" class="m-adm-panel flex flex-col gap-gutter-md">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-tertiary uppercase tabular-nums" data-design-text-token="label-sm">B.Sc. CS · 120 Seats · ₹34,500/yr</span>
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">B.Sc. Computer Science</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">10+2 Science with Maths (min. 45%). 2025 Cut-off: 78.4%.</p>
+              <a href="#apply" class="font-label text-label-lg text-light-primary pt-1" data-design-text-token="label-lg">Apply Now →</a>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-tertiary uppercase tabular-nums" data-design-text-token="label-sm">B.Sc. Biotech · 60 Seats · ₹32,000/yr</span>
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">B.Sc. Biotechnology</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">10+2 Science with Biology &amp; Chemistry. 2025 Cut-off: 74.0%.</p>
+              <a href="#apply" class="font-label text-label-lg text-light-primary pt-1" data-design-text-token="label-lg">Apply Now →</a>
+            </article>
+          </div>
+
+          <div role="tabpanel" id="m-panel-comm" aria-labelledby="m-tab-comm" tabindex="0" hidden class="m-adm-panel flex flex-col gap-gutter-md">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-tertiary uppercase tabular-nums" data-design-text-token="label-sm">B.Com. · 240 Seats · ₹8,400/yr</span>
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">B.Com. Accountancy</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">10+2 Commerce (min. 45%). 2025 Cut-off: 72.5%.</p>
+              <a href="#apply" class="font-label text-label-lg text-light-primary pt-1" data-design-text-token="label-lg">Apply Now →</a>
+            </article>
+          </div>
+
+          <div role="tabpanel" id="m-panel-arts" aria-labelledby="m-tab-arts" tabindex="0" hidden class="m-adm-panel flex flex-col gap-gutter-md">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-tertiary uppercase tabular-nums" data-design-text-token="label-sm">B.A. Honours · 240 Seats · ₹7,600/yr</span>
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">B.A. Economics &amp; Psychology</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">10+2 in any stream. 2025 Cut-off: 68.0%.</p>
+              <a href="#apply" class="font-label text-label-lg text-light-primary pt-1" data-design-text-token="label-lg">Apply Now →</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Documents Required -->
+      <section class="bg-light-surface px-gutter-md py-8 flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">Required Documents</h2>
+        <ul class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-gutter-sm font-body text-body-sm text-light-on-surface-variant">
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">check_circle</span> Original Class XII (HSC) Marksheet</li>
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">check_circle</span> Leaving / Transfer Certificate</li>
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">check_circle</span> University Pre-Registration Form</li>
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">check_circle</span> Caste / EWS / Income Certificate</li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Mobile Footer -->
+    <footer class="bg-light-inverse-surface text-light-inverse-on-surface px-gutter-md py-6 flex flex-col gap-gutter-sm">
+      <p class="font-headline text-title-md text-light-inverse-on-surface" data-design-text-token="title-md">KZSS College</p>
+      <p class="font-body text-body-sm text-light-inverse-on-surface/80" data-design-text-token="body-sm">Vidya Nagar Campus · +91 22 2840 1920</p>
+      <p class="font-label text-label-sm text-light-inverse-on-surface/70 pt-2 border-t border-light-inverse-on-surface/15" data-design-text-token="label-sm">© 2026 K.Z.S.S. College</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const drawer = document.getElementById('mobile-nav-drawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', () => {
+          const isHidden = drawer.hasAttribute('hidden');
+          if (isHidden) {
+            drawer.removeAttribute('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            drawer.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      const tabs = document.querySelectorAll('.m-adm-tab');
+      const panels = document.querySelectorAll('.m-adm-panel');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.setAttribute('tabindex', '-1');
+            t.classList.remove('bg-light-surface-container-lowest', 'text-light-primary', 'border', 'border-light-outline-variant/60');
+            t.classList.add('text-light-on-surface-variant');
+          });
+          panels.forEach((p) => p.setAttribute('hidden', ''));
+          tab.setAttribute('aria-selected', 'true');
+          tab.setAttribute('tabindex', '0');
+          tab.classList.add('bg-light-surface-container-lowest', 'text-light-primary', 'border', 'border-light-outline-variant/60');
+          tab.classList.remove('text-light-on-surface-variant');
+          const target = document.getElementById(tab.getAttribute('aria-controls'));
+          if (target) target.removeAttribute('hidden');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
